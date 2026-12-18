@@ -1,0 +1,14 @@
+
+site_name: test-1
+site_description: An Express TypeScript microservice created from the Backstage template
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - API: api.md
+  - CI/CD: ci-cd.md
+  - Kubernetes: kubernetes.md
+
+plugins:
+  - techdocs-core
+

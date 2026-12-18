@@ -1,0 +1,44 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-1
+  namespace: demo
+  labels:
+    app: test-1
+    backstage.io/kubernetes-id: test-1
+    app.kubernetes.io/name: test-1
+    app.openshift.io/runtime: nodejs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-1
+  template:
+    metadata:
+      labels:
+        app: test-1
+        backstage.io/kubernetes-id: test-1
+        app.kubernetes.io/name: test-1
+    spec:
+      containers:
+        - name: test-1
+          image: ghcr.io/rohitratannagar/test-1:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: '3000'
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+
